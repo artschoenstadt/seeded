@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Seeded Fantasy — make the playoffs</title>
 <meta name="description" content="Seeded is a fantasy football assistant: draft help, weekly start/sit, waivers, trades and playoff odds for your ESPN, Yahoo and Sleeper leagues.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%229%22 fill=%22%233ee08f%22/%3E%3Cpath d=%22M8 9h6v14H8M14 16h5%22 stroke=%22%2306140E%22 stroke-width=%222.6%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Ccircle cx=%2223%22 cy=%2216%22 r=%223%22 fill=%22%2306140E%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
@@ -21,7 +22,9 @@
   header { border-bottom: 1px solid var(--line); }
   header .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
   .brand { display: flex; align-items: center; gap: 10px; font: 700 20px "Space Grotesk", sans-serif; color: var(--text); text-decoration: none; }
-  .seed { width: 22px; height: 22px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: linear-gradient(135deg, var(--em), var(--em-dim)); }
+  .brand-mark { width: 32px; height: 32px; flex-shrink: 0; filter: drop-shadow(0 6px 14px rgba(62,224,143,.25)); }
+  .brand-word { line-height: 1; letter-spacing: -0.02em; }
+  .brand-word small { display: block; font: 600 10.5px Inter, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
   nav a { color: var(--muted); text-decoration: none; margin-left: 20px; font-size: 15px; }
   nav a:hover { color: var(--text); }
   .hero { padding: 88px 0 64px; }
@@ -50,7 +53,7 @@
 <body>
 <header>
   <div class="wrap">
-    <a class="brand" href="#"><span class="seed" aria-hidden="true"></span>Seeded</a>
+    <a class="brand" href="#"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="seedg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5BF0A5"/><stop offset="1" stop-color="#14B8A6"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#seedg)"/><path d="M8 9h6v14H8M14 16h5" stroke="#06140E" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="16" r="3" fill="#06140E"/></svg><span class="brand-word">Seeded<small>Fantasy</small></span></a>
     <nav><a href="#features">Features</a><a href="#tested">How it's tested</a><a href="#privacy">Privacy</a></nav>
   </div>
 </header>
