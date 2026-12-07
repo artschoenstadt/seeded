@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seeded Fantasy — make the playoffs</title>
+<meta name="description" content="Seeded is a fantasy football assistant: draft help, weekly start/sit, waivers, trades and playoff odds for your ESPN, Yahoo and Sleeper leagues.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0b1210; --ink-2: #111b18; --line: #1f2d29; --text: #e6efec; --muted: #9db0aa;
+    --em: #3ee08f; --em-dim: #14b8a6;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--ink); color: var(--text); font: 16px/1.6 Inter, system-ui, -apple-system, sans-serif; }
+  a { color: var(--em); }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+  header { border-bottom: 1px solid var(--line); }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; font: 700 20px "Space Grotesk", sans-serif; color: var(--text); text-decoration: none; }
+  .seed { width: 22px; height: 22px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: linear-gradient(135deg, var(--em), var(--em-dim)); }
+  nav a { color: var(--muted); text-decoration: none; margin-left: 20px; font-size: 15px; }
+  nav a:hover { color: var(--text); }
+  .hero { padding: 88px 0 64px; }
+  h1 { font: 700 clamp(36px, 6vw, 56px)/1.08 "Space Grotesk", sans-serif; margin: 0 0 20px; letter-spacing: -0.02em; text-wrap: balance; }
+  h1 span { color: var(--em); }
+  .lede { font-size: 19px; color: var(--muted); max-width: 640px; margin: 0; }
+  .platforms { margin-top: 28px; color: var(--muted); font-size: 14px; }
+  .platforms b { color: var(--text); font-weight: 600; }
+  h2 { font: 700 28px/1.2 "Space Grotesk", sans-serif; margin: 0 0 8px; }
+  section { padding: 56px 0; border-top: 1px solid var(--line); }
+  .sub { color: var(--muted); margin: 0 0 28px; max-width: 640px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .card { background: var(--ink-2); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; }
+  .card h3 { margin: 0 0 6px; font-size: 17px; font-weight: 600; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  .stat .n { font: 700 34px/1.1 "Space Grotesk", sans-serif; color: var(--em); font-variant-numeric: tabular-nums; }
+  .stat p { margin: 6px 0 0; color: var(--muted); font-size: 15px; }
+  .privacy ul { margin: 0; padding-left: 20px; color: var(--muted); max-width: 720px; }
+  .privacy li { margin: 6px 0; }
+  .privacy li b { color: var(--text); font-weight: 600; }
+  footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
+  @media (max-width: 560px) { nav a:not(:last-child) { display: none; } .hero { padding: 56px 0 40px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#"><span class="seed" aria-hidden="true"></span>Seeded</a>
+    <nav><a href="#features">Features</a><a href="#tested">How it's tested</a><a href="#privacy">Privacy</a></nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <h1>Fantasy football advice built to <span>make the playoffs</span>.</h1>
+      <p class="lede">Seeded connects to your leagues and turns your real rosters, schedule and scoring into draft, lineup, waiver and trade decisions, each one checked against past NFL seasons before it ships.</p>
+      <p class="platforms">Works with <b>ESPN</b>, <b>Yahoo</b> and <b>Sleeper</b> leagues.</p>
+    </div>
+  </div>
+
+  <section id="features">
+    <div class="wrap">
+      <h2>What it does</h2>
+      <p class="sub">Everything reads from your own league: its roster spots, scoring and schedule.</p>
+      <div class="grid">
+        <div class="card"><h3>Draft assistant</h3><p>A live draft board with rankings and a plan for your league size and draft slot.</p></div>
+        <div class="card"><h3>Weekly start/sit</h3><p>Projections that account for each team's Vegas-implied points and teammates who are out or back, with a floor-to-ceiling range.</p></div>
+        <div class="card"><h3>Waivers and FAAB</h3><p>Who to pick up, who to drop, and what to bid.</p></div>
+        <div class="card"><h3>Trade tools</h3><p>Rest-of-season player values, a trade analyzer and a trade finder for your league.</p></div>
+        <div class="card"><h3>Playoff odds</h3><p>Your chances to make the playoffs and win the title, simulated on your league's real remaining schedule.</p></div>
+        <div class="card"><h3>Alerts</h3><p>An email when your lineup has a hole or a waiver claim is worth making.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tested">
+    <div class="wrap">
+      <h2>Tested before it ships</h2>
+      <p class="sub">Every model is backtested on the 2023–2025 NFL seasons, holding out one season at a time. Ideas that don't help stay off, and we say so.</p>
+      <div class="stats">
+        <div class="stat"><div class="n">65.7%</div><p>of start/sit calls picked the higher scorer, against 63.2% for going by season average (2023–25).</p></div>
+        <div class="stat"><div class="n">3 of 3</div><p>seasons where the weekly projections beat season average.</p></div>
+        <div class="stat"><div class="n">~50%</div><p>of real scores land inside each player's floor-to-ceiling range, as designed.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="privacy" class="privacy">
+    <div class="wrap">
+      <h2>Privacy and your league data</h2>
+      <p class="sub">Seeded only reads your leagues. It never changes anything on ESPN, Yahoo or Sleeper.</p>
+      <ul>
+        <li><b>You sign in on the platform's own page.</b> Seeded never sees, asks for or stores your ESPN, Yahoo or Google password. For Yahoo it uses Yahoo's official sign-in (OAuth) and keeps only the access tokens Yahoo issues.</li>
+        <li><b>Read-only.</b> Seeded reads league settings, standings, rosters, matchups, draft results and transactions to give you advice. It doesn't post, trade, add or drop players for you.</li>
+        <li><b>Your data stays yours.</b> Each Seeded account sees only its own leagues and connections. League data isn't sold or shared.</li>
+        <li><b>Disconnect any time.</b> Disconnecting deletes Seeded's stored tokens; you can also remove Seeded's access from your Yahoo account settings.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Seeded Fantasy · Fantasy football tools for ESPN, Yahoo and Sleeper leagues. Not affiliated with ESPN, Yahoo or Sleeper.</div>
+</footer>
+</body>
+</html>
