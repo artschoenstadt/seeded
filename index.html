@@ -6,9 +6,6 @@
 <title>Seeded Fantasy — make the playoffs</title>
 <meta name="description" content="Seeded is a fantasy football assistant: draft help, weekly start/sit, waivers, trades and playoff odds for your ESPN, Yahoo and Sleeper leagues.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%229%22 fill=%22%233ee08f%22/%3E%3Cpath d=%22M8 9h6v14H8M14 16h5%22 stroke=%22%2306140E%22 stroke-width=%222.6%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Ccircle cx=%2223%22 cy=%2216%22 r=%223%22 fill=%22%2306140E%22/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --ink: #0b1210; --ink-2: #111b18; --line: #1f2d29; --text: #e6efec; --muted: #9db0aa;
@@ -16,24 +13,28 @@
   }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
-  body { margin: 0; background: var(--ink); color: var(--text); font: 16px/1.6 Inter, system-ui, -apple-system, sans-serif; }
+  body { margin: 0; background: var(--ink); color: var(--text); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
   a { color: var(--em); }
+  a:focus-visible { outline: 3px solid var(--em); outline-offset: 3px; border-radius: 4px; }
+  main:focus { outline: none; }
+  .skip { position: absolute; left: 16px; top: -60px; background: var(--em); color: #06140e; padding: 10px 14px; border-radius: 8px; font-weight: 600; z-index: 2; }
+  .skip:focus { top: 12px; }
   .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
   header { border-bottom: 1px solid var(--line); }
   header .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-  .brand { display: flex; align-items: center; gap: 10px; font: 700 20px "Space Grotesk", sans-serif; color: var(--text); text-decoration: none; }
+  .brand { display: flex; align-items: center; gap: 10px; font: 700 20px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--text); text-decoration: none; }
   .brand-mark { width: 32px; height: 32px; flex-shrink: 0; filter: drop-shadow(0 6px 14px rgba(62,224,143,.25)); }
   .brand-word { line-height: 1; letter-spacing: -0.02em; }
-  .brand-word small { display: block; font: 600 10.5px Inter, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
-  nav a { color: var(--muted); text-decoration: none; margin-left: 20px; font-size: 15px; }
-  nav a:hover { color: var(--text); }
+  .brand-word small { display: block; font: 600 11px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+  header nav a { color: var(--muted); text-decoration: none; margin-left: 20px; font-size: 15px; padding: 8px 0; }
+  header nav a:hover { color: var(--text); }
   .hero { padding: 88px 0 64px; }
-  h1 { font: 700 clamp(36px, 6vw, 56px)/1.08 "Space Grotesk", sans-serif; margin: 0 0 20px; letter-spacing: -0.02em; text-wrap: balance; }
+  h1 { font: 700 clamp(36px, 6vw, 56px)/1.08 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; margin: 0 0 20px; letter-spacing: -0.02em; text-wrap: balance; }
   h1 span { color: var(--em); }
   .lede { font-size: 19px; color: var(--muted); max-width: 640px; margin: 0; }
   .platforms { margin-top: 28px; color: var(--muted); font-size: 14px; }
   .platforms b { color: var(--text); font-weight: 600; }
-  h2 { font: 700 28px/1.2 "Space Grotesk", sans-serif; margin: 0 0 8px; }
+  h2 { font: 700 28px/1.2 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; margin: 0 0 8px; }
   section { padding: 56px 0; border-top: 1px solid var(--line); }
   .sub { color: var(--muted); margin: 0 0 28px; max-width: 640px; }
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
@@ -41,24 +42,26 @@
   .card h3 { margin: 0 0 6px; font-size: 17px; font-weight: 600; }
   .card p { margin: 0; color: var(--muted); font-size: 15px; }
   .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
-  .stat .n { font: 700 34px/1.1 "Space Grotesk", sans-serif; color: var(--em); font-variant-numeric: tabular-nums; }
+  .stat .n { font: 700 34px/1.1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--em); font-variant-numeric: tabular-nums; }
   .stat p { margin: 6px 0 0; color: var(--muted); font-size: 15px; }
   .privacy ul { margin: 0; padding-left: 20px; color: var(--muted); max-width: 720px; }
   .privacy li { margin: 6px 0; }
   .privacy li b { color: var(--text); font-weight: 600; }
   footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
-  @media (max-width: 560px) { nav a:not(:last-child) { display: none; } .hero { padding: 56px 0 40px; } }
+  footer p { margin: 0 0 8px; }
+  @media (max-width: 560px) { header nav a:not(:last-child) { display: none; } .hero { padding: 56px 0 40px; } }
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to main content</a>
 <header>
   <div class="wrap">
-    <a class="brand" href="#"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="seedg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5BF0A5"/><stop offset="1" stop-color="#14B8A6"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#seedg)"/><path d="M8 9h6v14H8M14 16h5" stroke="#06140E" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="16" r="3" fill="#06140E"/></svg><span class="brand-word">Seeded<small>Fantasy</small></span></a>
-    <nav><a href="#features">Features</a><a href="#tested">How it's tested</a><a href="#privacy">Privacy</a></nav>
+    <a class="brand" href="./"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="seedg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5BF0A5"/><stop offset="1" stop-color="#14B8A6"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#seedg)"/><path d="M8 9h6v14H8M14 16h5" stroke="#06140E" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="16" r="3" fill="#06140E"/></svg><span class="brand-word">Seeded<small>Fantasy</small></span></a>
+    <nav aria-label="Main"><a href="#features">Features</a><a href="#tested">How it's tested</a><a href="#privacy">Privacy</a></nav>
   </div>
 </header>
 
-<main>
+<main id="main" tabindex="-1">
   <div class="hero">
     <div class="wrap">
       <h1>Fantasy football advice built to <span>make the playoffs</span>.</h1>
@@ -99,17 +102,23 @@
       <h2>Privacy and your league data</h2>
       <p class="sub">Seeded only reads your leagues. It never changes anything on ESPN, Yahoo or Sleeper.</p>
       <ul>
-        <li><b>You sign in on the platform's own page.</b> Seeded never sees, asks for or stores your ESPN, Yahoo or Google password. For Yahoo it uses Yahoo's official sign-in (OAuth) and keeps only the access tokens Yahoo issues.</li>
+        <li><b>You sign in on the platform's own page.</b> Seeded never asks for or stores your ESPN, Yahoo or Google password. To read private leagues it keeps the sign-in those sites issue: access tokens from Yahoo, and sign-in cookies from ESPN. Sleeper needs no sign-in.</li>
         <li><b>Read-only.</b> Seeded reads league settings, standings, rosters, matchups, draft results and transactions to give you advice. It doesn't post, trade, add or drop players for you.</li>
-        <li><b>Your data stays yours.</b> Each Seeded account sees only its own leagues and connections. League data isn't sold or shared.</li>
-        <li><b>Disconnect any time.</b> Disconnecting deletes Seeded's stored tokens; you can also remove Seeded's access from your Yahoo account settings.</li>
+        <li><b>Your data stays yours.</b> Each Seeded account sees only its own leagues and connections. Your data isn't sold or used for advertising. A few services see only what they need to do their job, such as delivering an email.</li>
+        <li><b>Leave any time.</b> Download your data or delete your account yourself. Deleting erases your leagues, saved sign-ins, drafts and settings.</li>
+        <li><b>No tracking.</b> This website sets no cookies and has no ads or analytics.</li>
       </ul>
+      <p><a href="privacy.html">Read the full privacy policy</a></p>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap">Seeded Fantasy · Fantasy football tools for ESPN, Yahoo and Sleeper leagues. Not affiliated with ESPN, Yahoo or Sleeper.</div>
+  <div class="wrap">
+    <p><a href="privacy.html">Privacy policy</a></p>
+    <p>Seeded Fantasy · Fantasy football tools for ESPN, Yahoo and Sleeper leagues, for people in the United States.</p>
+    <p>Not affiliated with, sponsored by or endorsed by the NFL, ESPN, Yahoo or Sleeper. Past results don't guarantee future ones.</p>
+  </div>
 </footer>
 </body>
 </html>
