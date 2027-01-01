@@ -40,6 +40,7 @@
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
   .card { background: var(--ink-2); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; }
   .card h3 { margin: 0 0 6px; font-size: 17px; font-weight: 600; }
+  .card h3 a { text-decoration: none; } .card h3 a:hover { text-decoration: underline; }
   .card p { margin: 0; color: var(--muted); font-size: 15px; }
   .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
   .stat .n { font: 700 34px/1.1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--em); font-variant-numeric: tabular-nums; }
@@ -51,6 +52,8 @@
   footer p { margin: 0 0 8px; }
   .follow a { display: inline-block; padding: 4px 6px; }
   @media (max-width: 560px) { header nav a[href*="#"] { display: none; } header nav a { margin-left: 14px; font-size: 14px; } .hero { padding: 56px 0 40px; } }
+  header nav a { white-space: nowrap; }
+  @media (max-width: 420px) { header nav a[href="record.html"] { display: none; } }
   .page { padding-top: 56px; padding-bottom: 24px; } .page h1 { font-size: clamp(32px, 5vw, 46px); margin-bottom: 14px; } .page .lede { font-size: 17px; }
   .scroll { overflow-x: auto; } .scroll:focus-visible, button:focus-visible { outline: 3px solid var(--em); outline-offset: 2px; }
   table { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
@@ -63,6 +66,8 @@
   @media (max-width: 560px) { th, td { padding: 9px 5px; } td.l { white-space: normal; } }
   tr.tier td { text-align: left; color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding: 14px 8px 6px; }
   .pick button[hidden] { display: none; }
+  .tools { position: relative; display: flex; gap: 8px; overflow-x: auto; padding: 4px 4px 10px; margin: 0 -4px 12px; } .tools a { flex-shrink: 0; display: inline-flex; align-items: center; gap: 7px; font-weight: 600; font-size: 14px; color: var(--text); text-decoration: none; background: var(--ink-2); border: 1px solid var(--line); border-radius: 99px; padding: 9px 15px; }
+  .tools a[aria-current] { background: var(--em); border-color: var(--em); color: #06140e; } .tools svg, .soon svg { width: 13px; height: 13px; flex-shrink: 0; } .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -70,7 +75,7 @@
 <header>
   <div class="wrap">
     <a class="brand" href="./"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="seedg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5BF0A5"/><stop offset="1" stop-color="#14B8A6"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#seedg)"/><path d="M8 9h6v14H8M14 16h5" stroke="#06140E" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="16" r="3" fill="#06140E"/></svg><span class="brand-word">Seeded<small>Fantasy</small></span></a>
-    <nav aria-label="Main"><a href="./#features">Features</a><!--rankings--><a href="rankings.html">Rankings</a><!--/rankings--><!--playoffs--><!--/playoffs--><a href="record.html">Track record</a><a href="./#privacy">Privacy</a></nav>
+    <nav aria-label="Main"><a href="./#features">Features</a><!--rankings--><a href="rankings.html">Rankings</a><!--/rankings--><!--playoffs--><!--/playoffs--><a href="tools.html">Tools</a><a href="record.html">Track record</a><a href="./#privacy">Privacy</a></nav>
   </div>
 </header>
 
@@ -81,6 +86,7 @@
     <p class="note">Updated December 31, 2026. Final injury reports for Sunday's games come out on Friday, so check a player's status before you set your lineup.</p>
   </div>
   <section style="border:0;padding-top:16px;"><div class="wrap">
+    <nav class="tools" aria-label="Tools"><a href="rankings.html" aria-current=page>Rankings</a><a href="tools.html#draft" data-tool="draft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Draft assistant<span class="vh"> (coming soon)</span></a><a href="tools.html#startsit" data-tool="startsit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Start/sit<span class="vh"> (coming soon)</span></a><a href="tools.html#waivers" data-tool="waivers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Waivers<span class="vh"> (coming soon)</span></a><a href="tools.html#trades" data-tool="trades"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Trade calculator<span class="vh"> (coming soon)</span></a><a href="tools.html#odds" data-tool="odds"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Playoff odds<span class="vh"> (coming soon)</span></a><a href="tools.html#live" data-tool="live"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Live scores<span class="vh"> (coming soon)</span></a><a href="tools.html#survivor" data-tool="survivor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Survivor pool<span class="vh"> (coming soon)</span></a></nav>
     <div class="pick" role="group" aria-label="Time span"><button type="button" data-k="m" data-v="week" aria-pressed="true">Week 17</button><button type="button" data-k="m" data-v="ros" aria-pressed="false">Rest of season</button></div>
     <div class="pick" role="group" aria-label="Scoring"><button type="button" data-k="s" data-v="half" aria-pressed="true">Half PPR</button><button type="button" data-k="s" data-v="ppr" aria-pressed="false">Full PPR</button><button type="button" data-k="s" data-v="std" aria-pressed="false">Standard</button></div>
     <div class="pick" role="group" aria-label="Position"><button type="button" data-k="p" data-v="QB" aria-pressed="true">QB</button><button type="button" data-k="p" data-v="RB" aria-pressed="false">RB</button><button type="button" data-k="p" data-v="WR" aria-pressed="false">WR</button><button type="button" data-k="p" data-v="TE" aria-pressed="false">TE</button><button type="button" data-k="p" data-v="FLEX" aria-pressed="false">FLEX</button><button type="button" data-k="p" data-v="K" aria-pressed="false">K</button><button type="button" data-k="p" data-v="DEF" aria-pressed="false">DEF</button></div>
