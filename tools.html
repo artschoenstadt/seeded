@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tools · Seeded Fantasy</title>
+<meta name="description" content="A look at Seeded&#x27;s draft assistant, start/sit, waivers, trade calculator, playoff odds, live scores and survivor pool tools, coming soon.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%229%22 fill=%22%233ee08f%22/%3E%3Cpath d=%22M8 9h6v14H8M14 16h5%22 stroke=%22%2306140E%22 stroke-width=%222.6%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Ccircle cx=%2223%22 cy=%2216%22 r=%223%22 fill=%22%2306140E%22/%3E%3C/svg%3E">
+<style>
+  :root {
+    --ink: #0b1210; --ink-2: #111b18; --line: #1f2d29; --text: #e6efec; --muted: #9db0aa;
+    --em: #3ee08f; --em-dim: #14b8a6;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--ink); color: var(--text); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  a { color: var(--em); }
+  a:focus-visible { outline: 3px solid var(--em); outline-offset: 3px; border-radius: 4px; }
+  main:focus { outline: none; }
+  .skip { position: absolute; left: 16px; top: -60px; background: var(--em); color: #06140e; padding: 10px 14px; border-radius: 8px; font-weight: 600; z-index: 2; }
+  .skip:focus { top: 12px; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+  header { border-bottom: 1px solid var(--line); }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; font: 700 20px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--text); text-decoration: none; }
+  .brand-mark { width: 32px; height: 32px; flex-shrink: 0; filter: drop-shadow(0 6px 14px rgba(62,224,143,.25)); }
+  .brand-word { line-height: 1; letter-spacing: -0.02em; }
+  .brand-word small { display: block; font: 600 11px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+  header nav a { color: var(--muted); text-decoration: none; margin-left: 20px; font-size: 15px; padding: 8px 0; }
+  header nav a:hover { color: var(--text); }
+  .hero { padding: 88px 0 64px; }
+  h1 { font: 700 clamp(36px, 6vw, 56px)/1.08 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; margin: 0 0 20px; letter-spacing: -0.02em; text-wrap: balance; }
+  h1 span { color: var(--em); }
+  .lede { font-size: 19px; color: var(--muted); max-width: 640px; margin: 0; }
+  .platforms { margin-top: 28px; color: var(--muted); font-size: 14px; }
+  .platforms b { color: var(--text); font-weight: 600; }
+  h2 { font: 700 28px/1.2 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; margin: 0 0 8px; }
+  section { padding: 56px 0; border-top: 1px solid var(--line); }
+  .sub { color: var(--muted); margin: 0 0 28px; max-width: 640px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .card { background: var(--ink-2); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; }
+  .card h3 { margin: 0 0 6px; font-size: 17px; font-weight: 600; }
+  .card h3 a { text-decoration: none; } .card h3 a:hover { text-decoration: underline; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  .stat .n { font: 700 34px/1.1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--em); font-variant-numeric: tabular-nums; }
+  .stat p { margin: 6px 0 0; color: var(--muted); font-size: 15px; }
+  .privacy ul { margin: 0; padding-left: 20px; color: var(--muted); max-width: 720px; }
+  .privacy li { margin: 6px 0; }
+  .privacy li b { color: var(--text); font-weight: 600; }
+  footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
+  footer p { margin: 0 0 8px; }
+  .follow a { display: inline-block; padding: 4px 6px; }
+  @media (max-width: 560px) { header nav a[href*="#"] { display: none; } header nav a { margin-left: 14px; font-size: 14px; } .hero { padding: 56px 0 40px; } }
+  header nav a { white-space: nowrap; }
+  @media (max-width: 420px) { header nav a[href="record.html"] { display: none; } }
+  .page { padding-top: 56px; padding-bottom: 24px; } .page h1 { font-size: clamp(32px, 5vw, 46px); margin-bottom: 14px; } .page .lede { font-size: 17px; }
+  .scroll { overflow-x: auto; } .scroll:focus-visible, button:focus-visible { outline: 3px solid var(--em); outline-offset: 2px; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+  th, td { text-align: right; padding: 9px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; } th { color: var(--muted); font-size: 13px; font-weight: 600; white-space: normal; }
+  .l { text-align: left; } .note { color: var(--muted); font-size: 14px; }
+  .tools { position: relative; display: flex; gap: 8px; overflow-x: auto; padding: 4px 4px 10px; margin: 0 -4px 12px; } .tools a { flex-shrink: 0; display: inline-flex; align-items: center; gap: 7px; font-weight: 600; font-size: 14px; color: var(--text); text-decoration: none; background: var(--ink-2); border: 1px solid var(--line); border-radius: 99px; padding: 9px 15px; }
+  .tools a[aria-current] { background: var(--em); border-color: var(--em); color: #06140e; } .tools svg, .soon svg { width: 13px; height: 13px; flex-shrink: 0; } .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .tool { padding: 12px 0 40px; } .tool + .tool { border-top: 1px solid var(--line); padding-top: 36px; } .js .tool + .tool { border-top: 0; padding-top: 12px; } .tool ul { margin: 0 0 22px; padding-left: 20px; color: var(--muted); max-width: 640px; }
+  .soon { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; color: var(--em); margin: 0 0 8px; } .sample { max-width: 720px; } .sample h3 { display: flex; justify-content: space-between; gap: 12px; } .sample h3 small { font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
+  .sample td { white-space: normal; } .sample .scroll { position: relative; } .fade { -webkit-mask-image: linear-gradient(#000 45%, transparent); mask-image: linear-gradient(#000 45%, transparent); } .lock { max-width: 720px; text-align: center; margin-top: -28px; position: relative; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header>
+  <div class="wrap">
+    <a class="brand" href="./"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="seedg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5BF0A5"/><stop offset="1" stop-color="#14B8A6"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#seedg)"/><path d="M8 9h6v14H8M14 16h5" stroke="#06140E" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="16" r="3" fill="#06140E"/></svg><span class="brand-word">Seeded<small>Fantasy</small></span></a>
+    <nav aria-label="Main"><a href="./#features">Features</a><!--rankings--><a href="rankings.html">Rankings</a><!--/rankings--><!--playoffs--><!--/playoffs--><a href="tools.html">Tools</a><a href="record.html">Track record</a><a href="./#privacy">Privacy</a></nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <div class="wrap page" style="padding-bottom:8px;">
+    <h1>Seeded's tools</h1>
+    <p class="lede">The <a href="rankings.html">weekly rankings</a> are free and open now. These are on the way.</p>
+  </div>
+  <section style="border:0;padding-top:16px;"><div class="wrap">
+    <nav class="tools" aria-label="Tools"><a href="rankings.html">Rankings</a><a href="#draft" data-tool="draft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Draft assistant<span class="vh"> (coming soon)</span></a><a href="#startsit" data-tool="startsit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Start/sit<span class="vh"> (coming soon)</span></a><a href="#waivers" data-tool="waivers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Waivers<span class="vh"> (coming soon)</span></a><a href="#trades" data-tool="trades"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Trade calculator<span class="vh"> (coming soon)</span></a><a href="#odds" data-tool="odds"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Playoff odds<span class="vh"> (coming soon)</span></a><a href="#live" data-tool="live"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Live scores<span class="vh"> (coming soon)</span></a><a href="#survivor" data-tool="survivor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Survivor pool<span class="vh"> (coming soon)</span></a></nav>
+    <div class="tool" id="draft">
+      <p class="soon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Coming soon</p><h2 tabindex="-1" style="outline:0;">Draft assistant</h2>
+      <p class="sub" style="margin-bottom:14px;">A live board that knows your league&#x27;s size, scoring and roster spots.</p>
+      <ul><li>Best pick for your team each round, and who is likely to be gone by your next turn</li><li>A plan for your league size and draft slot</li><li>Follows your live draft, or use it by hand</li></ul>
+      <div class="card sample"><h3>Round 3, pick 7 <small>Sample</small></h3><div class="fade"><table><thead><tr><th scope="col" class=l>Player</th><th scope="col">Pos</th><th scope="col">Value</th><th scope="col">Back next turn?</th></tr></thead><tbody><tr><td class=l>Dax Merritt</td><td>RB</td><td>92</td><td>12%</td></tr><tr><td class=l>Owen Tally</td><td>WR</td><td>89</td><td>35%</td></tr><tr><td class=l>Cole Barrow</td><td>WR</td><td>86</td><td>48%</td></tr><tr><td class=l>Micah Thorne</td><td>TE</td><td>81</td><td>71%</td></tr><tr><td class=l>Reid Lawson</td><td>QB</td><td>78</td><td>80%</td></tr></tbody></table></div></div>
+      <div class="card lock"><h3>Draft assistant isn't open yet</h3><p>Follow @SeededFantasy on <a href="https://www.instagram.com/seededfantasy/" rel="me noopener">Instagram</a>, <a href="https://x.com/SeededFantasy" rel="me noopener">X</a> or <a href="https://www.tiktok.com/@seededfantasy" rel="me noopener">TikTok</a> to hear when it does.</p></div>
+    </div><div class="tool" id="startsit">
+      <p class="soon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Coming soon</p><h2 tabindex="-1" style="outline:0;">Start/sit</h2>
+      <p class="sub" style="margin-bottom:14px;">Your best lineup every week, from your own roster.</p>
+      <ul><li>Projections built for your league&#x27;s scoring</li><li>A floor and ceiling for every player</li><li>Flags for byes, injuries and empty spots</li></ul>
+      <div class="card sample"><h3>Your flex spot <small>Sample</small></h3><div class="fade"><table><thead><tr><th scope="col" class=l>Player</th><th scope="col">Pos</th><th scope="col">Projected</th><th scope="col">Floor to ceiling</th></tr></thead><tbody><tr><td class=l>Theo Vance</td><td>RB</td><td>12.8</td><td>7 to 18</td></tr><tr><td class=l>Jalen Ostrow</td><td>WR</td><td>12.1</td><td>5 to 18</td></tr><tr><td class=l>Marcus Bell-Hayes</td><td>WR</td><td>10.4</td><td>5 to 15</td></tr><tr><td class=l>Eli Farrow</td><td>TE</td><td>8.9</td><td>4 to 13</td></tr></tbody></table></div></div>
+      <div class="card lock"><h3>Start/sit isn't open yet</h3><p>Follow @SeededFantasy on <a href="https://www.instagram.com/seededfantasy/" rel="me noopener">Instagram</a>, <a href="https://x.com/SeededFantasy" rel="me noopener">X</a> or <a href="https://www.tiktok.com/@seededfantasy" rel="me noopener">TikTok</a> to hear when it does.</p></div>
+    </div><div class="tool" id="waivers">
+      <p class="soon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Coming soon</p><h2 tabindex="-1" style="outline:0;">Waivers</h2>
+      <p class="sub" style="margin-bottom:14px;">Who to add, who to drop and what to bid.</p>
+      <ul><li>Pickups ranked by how much they help your team make the playoffs</li><li>Bids that fit your remaining budget</li><li>Tells you when to save your waiver claim</li></ul>
+      <div class="card sample"><h3>Best pickups for you <small>Sample</small></h3><div class="fade"><table><thead><tr><th scope="col" class=l>Add</th><th scope="col">Drop</th><th scope="col">Playoff odds</th><th scope="col">Bid</th></tr></thead><tbody><tr><td class=l>Kellen Ash (RB)</td><td>Tomas Reed</td><td>+4%</td><td>$17</td></tr><tr><td class=l>Drew Calloway (WR)</td><td>Ian Sorrell</td><td>+2%</td><td>$9</td></tr><tr><td class=l>Nate Quill (TE)</td><td>Ian Sorrell</td><td>+1%</td><td>$3</td></tr><tr><td class=l>Sam Ridley-Cho (QB)</td><td>Tomas Reed</td><td>+0%</td><td>$1</td></tr></tbody></table></div></div>
+      <div class="card lock"><h3>Waivers isn't open yet</h3><p>Follow @SeededFantasy on <a href="https://www.instagram.com/seededfantasy/" rel="me noopener">Instagram</a>, <a href="https://x.com/SeededFantasy" rel="me noopener">X</a> or <a href="https://www.tiktok.com/@seededfantasy" rel="me noopener">TikTok</a> to hear when it does.</p></div>
+    </div><div class="tool" id="trades">
+      <p class="soon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Coming soon</p><h2 tabindex="-1" style="outline:0;">Trade calculator</h2>
+      <p class="sub" style="margin-bottom:14px;">Rest-of-season player values, side by side.</p>
+      <ul><li>Compare both sides of any trade</li><li>Values for your league&#x27;s size and scoring</li><li>With a league connected: what the trade does to your playoff odds, and trades to offer</li></ul>
+      <div class="card sample"><h3>Is this trade fair? <small>Sample</small></h3><div class="fade"><table><thead><tr><th scope="col" class=l>You get</th><th scope="col">Value</th><th scope="col">You give</th><th scope="col">Value</th></tr></thead><tbody><tr><td class=l>Theo Vance (RB)</td><td>5,400</td><td>Owen Tally (WR)</td><td>6,100</td></tr><tr><td class=l>Eli Farrow (TE)</td><td>1,900</td><td>Kellen Ash (RB)</td><td>800</td></tr><tr><td class=l>Total</td><td>7,300</td><td>Total</td><td>6,900</td></tr></tbody></table></div></div>
+      <div class="card lock"><h3>Trade calculator isn't open yet</h3><p>Follow @SeededFantasy on <a href="https://www.instagram.com/seededfantasy/" rel="me noopener">Instagram</a>, <a href="https://x.com/SeededFantasy" rel="me noopener">X</a> or <a href="https://www.tiktok.com/@seededfantasy" rel="me noopener">TikTok</a> to hear when it does.</p></div>
+    </div><div class="tool" id="odds">
+      <p class="soon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Coming soon</p><h2 tabindex="-1" style="outline:0;">Playoff odds</h2>
+      <p class="sub" style="margin-bottom:14px;">Your chances, from 5,000 simulated seasons of your league&#x27;s real schedule.</p>
+      <ul><li>Playoff and title odds for every team</li><li>What this week&#x27;s win or loss would change</li><li>Try a trade or pickup and see the odds move</li></ul>
+      <div class="card sample"><h3>League odds, week 11 <small>Sample</small></h3><div class="fade"><table><thead><tr><th scope="col" class=l>Team</th><th scope="col">Record</th><th scope="col">Playoffs</th><th scope="col">Title</th></tr></thead><tbody><tr><td class=l>Your team</td><td>7-3</td><td>88%</td><td>17%</td></tr><tr><td class=l>End Zone Office</td><td>7-3</td><td>84%</td><td>14%</td></tr><tr><td class=l>Hail Marys</td><td>6-4</td><td>66%</td><td>10%</td></tr><tr><td class=l>Fourth and Long</td><td>5-5</td><td>41%</td><td>6%</td></tr><tr><td class=l>Bye Week Blues</td><td>4-6</td><td>15%</td><td>2%</td></tr></tbody></table></div></div>
+      <div class="card lock"><h3>Playoff odds isn't open yet</h3><p>Follow @SeededFantasy on <a href="https://www.instagram.com/seededfantasy/" rel="me noopener">Instagram</a>, <a href="https://x.com/SeededFantasy" rel="me noopener">X</a> or <a href="https://www.tiktok.com/@seededfantasy" rel="me noopener">TikTok</a> to hear when it does.</p></div>
+    </div><div class="tool" id="live">
+      <p class="soon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Coming soon</p><h2 tabindex="-1" style="outline:0;">Live scores</h2>
+      <p class="sub" style="margin-bottom:14px;">Every league on one screen on game day.</p>
+      <ul><li>Your matchups from ESPN, Yahoo and Sleeper together</li><li>Live win odds as the games are played</li></ul>
+      <div class="card sample"><h3>Sunday, 1:42 PM <small>Sample</small></h3><div class="fade"><table><thead><tr><th scope="col" class=l>League</th><th scope="col">You</th><th scope="col">Them</th><th scope="col">Win odds</th></tr></thead><tbody><tr><td class=l>Work league</td><td>84.2</td><td>71.5</td><td>78%</td></tr><tr><td class=l>Family league</td><td>61.0</td><td>66.3</td><td>45%</td></tr><tr><td class=l>College friends</td><td>93.7</td><td>95.1</td><td>52%</td></tr></tbody></table></div></div>
+      <div class="card lock"><h3>Live scores isn't open yet</h3><p>Follow @SeededFantasy on <a href="https://www.instagram.com/seededfantasy/" rel="me noopener">Instagram</a>, <a href="https://x.com/SeededFantasy" rel="me noopener">X</a> or <a href="https://www.tiktok.com/@seededfantasy" rel="me noopener">TikTok</a> to hear when it does.</p></div>
+    </div><div class="tool" id="survivor">
+      <p class="soon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Coming soon</p><h2 tabindex="-1" style="outline:0;">Survivor pool</h2>
+      <p class="sub" style="margin-bottom:14px;">Pick one winner a week without running out of good teams.</p>
+      <ul><li>Win odds for every game</li><li>Plans ahead, so you don&#x27;t burn a team you&#x27;ll need later</li></ul>
+      <div class="card sample"><h3>Your plan <small>Sample</small></h3><div class="fade"><table><thead><tr><th scope="col" class=l>Week</th><th scope="col">Pick</th><th scope="col">Win odds</th><th scope="col">Save for later</th></tr></thead><tbody><tr><td class=l>5</td><td>Team A</td><td>78%</td><td>Team C</td></tr><tr><td class=l>6</td><td>Team D</td><td>74%</td><td>Team C</td></tr><tr><td class=l>7</td><td>Team C</td><td>81%</td><td></td></tr><tr><td class=l>8</td><td>Team F</td><td>72%</td><td></td></tr></tbody></table></div></div>
+      <div class="card lock"><h3>Survivor pool isn't open yet</h3><p>Follow @SeededFantasy on <a href="https://www.instagram.com/seededfantasy/" rel="me noopener">Instagram</a>, <a href="https://x.com/SeededFantasy" rel="me noopener">X</a> or <a href="https://www.tiktok.com/@seededfantasy" rel="me noopener">TikTok</a> to hear when it does.</p></div>
+    </div>
+    <p class="note">Samples use made-up players, teams and numbers.</p>
+  </div></section>
+<script>
+document.documentElement.classList.add("js");
+const tools = [...document.querySelectorAll(".tool")], tabs = [...document.querySelectorAll(".tools a[data-tool]")];
+function show(focus) {
+  const id = tools.some(t => t.id === location.hash.slice(1)) ? location.hash.slice(1) : tools[0].id;
+  tools.forEach(t => { t.hidden = t.id !== id; });
+  tabs.forEach(a => { if (a.dataset.tool === id) { a.setAttribute("aria-current", "page"); const n = a.parentElement; n.scrollLeft = a.offsetLeft - (n.clientWidth - a.offsetWidth) / 2; } else a.removeAttribute("aria-current"); });
+  if (focus) document.getElementById(id).querySelector("h2").focus({ preventScroll: true });
+}
+addEventListener("hashchange", () => { if (tools.some(t => t.id === location.hash.slice(1))) { show(true); scrollTo(0, 0); } });
+show(false);
+if (tools.some(t => t.id === location.hash.slice(1))) setTimeout(() => scrollTo(0, 0));
+</script>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="follow">Follow @SeededFantasy: <a href="https://www.instagram.com/seededfantasy/" rel="me noopener">Instagram</a> <a href="https://x.com/SeededFantasy" rel="me noopener">X</a> <a href="https://www.tiktok.com/@seededfantasy" rel="me noopener">TikTok</a></p>
+    <p>Questions? Email <a href="mailto:support@seededfantasy.com">support@seededfantasy.com</a></p>
+    <p><a href="record.html">Track record</a> &nbsp; <a href="privacy.html">Privacy policy</a></p>
+    <p>Seeded Fantasy · Fantasy football tools for ESPN, Yahoo and Sleeper leagues, for people in the United States.</p>
+    <p>Not affiliated with, sponsored by or endorsed by the NFL, ESPN, Yahoo or Sleeper. Past results don't guarantee future ones.</p>
+  </div>
+</footer>
+</body>
+</html>

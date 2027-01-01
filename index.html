@@ -40,6 +40,7 @@
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
   .card { background: var(--ink-2); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; }
   .card h3 { margin: 0 0 6px; font-size: 17px; font-weight: 600; }
+  .card h3 a { text-decoration: none; } .card h3 a:hover { text-decoration: underline; }
   .card p { margin: 0; color: var(--muted); font-size: 15px; }
   .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
   .stat .n { font: 700 34px/1.1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--em); font-variant-numeric: tabular-nums; }
@@ -51,6 +52,8 @@
   footer p { margin: 0 0 8px; }
   .follow a { display: inline-block; padding: 4px 6px; }
   @media (max-width: 560px) { header nav a[href*="#"] { display: none; } header nav a { margin-left: 14px; font-size: 14px; } .hero { padding: 56px 0 40px; } }
+  header nav a { white-space: nowrap; }
+  @media (max-width: 420px) { header nav a[href="record.html"] { display: none; } }
 </style>
 </head>
 <body>
@@ -58,7 +61,7 @@
 <header>
   <div class="wrap">
     <a class="brand" href="./"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="seedg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5BF0A5"/><stop offset="1" stop-color="#14B8A6"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#seedg)"/><path d="M8 9h6v14H8M14 16h5" stroke="#06140E" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="16" r="3" fill="#06140E"/></svg><span class="brand-word">Seeded<small>Fantasy</small></span></a>
-    <nav aria-label="Main"><a href="#features">Features</a><!--rankings--><a href="rankings.html">Rankings</a><!--/rankings--><!--playoffs--><!--/playoffs--><a href="record.html">Track record</a><a href="#privacy">Privacy</a></nav>
+    <nav aria-label="Main"><a href="#features">Features</a><!--rankings--><a href="rankings.html">Rankings</a><!--/rankings--><!--playoffs--><!--/playoffs--><a href="tools.html">Tools</a><a href="record.html">Track record</a><a href="#privacy">Privacy</a></nav>
   </div>
 </header>
 
@@ -75,13 +78,13 @@
   <section id="features">
     <div class="wrap">
       <h2>What it does</h2>
-      <p class="sub">Everything reads from your own league: its roster spots, scoring and schedule.</p>
+      <p class="sub">Everything reads from your own league: its roster spots, scoring and schedule. The rankings are open now; the rest is coming soon. <a href="tools.html">See the previews</a>.</p>
       <div class="grid">
-        <div class="card"><h3>Draft assistant</h3><p>A live draft board with rankings and a plan for your league size and draft slot.</p></div>
-        <div class="card"><h3>Weekly start/sit</h3><p>Projections that account for each team's Vegas-implied points and teammates who are out or back, with a floor-to-ceiling range.</p></div>
-        <div class="card"><h3>Waivers and FAAB</h3><p>Who to pick up, who to drop, and what to bid.</p></div>
-        <div class="card"><h3>Trade tools</h3><p>Rest-of-season player values, a trade analyzer and a trade finder for your league.</p></div>
-        <div class="card"><h3>Playoff odds</h3><p>Your chances to make the playoffs and win the title, simulated on your league's real remaining schedule.</p></div>
+        <div class="card"><h3><a href="tools.html#draft">Draft assistant</a></h3><p>A live draft board with rankings and a plan for your league size and draft slot.</p></div>
+        <div class="card"><h3><a href="tools.html#startsit">Weekly start/sit</a></h3><p>Projections that account for each team's Vegas-implied points and teammates who are out or back, with a floor-to-ceiling range.</p></div>
+        <div class="card"><h3><a href="tools.html#waivers">Waivers and FAAB</a></h3><p>Who to pick up, who to drop, and what to bid.</p></div>
+        <div class="card"><h3><a href="tools.html#trades">Trade tools</a></h3><p>Rest-of-season player values, a trade analyzer and a trade finder for your league.</p></div>
+        <div class="card"><h3><a href="tools.html#odds">Playoff odds</a></h3><p>Your chances to make the playoffs and win the title, simulated on your league's real remaining schedule.</p></div>
         <div class="card"><h3>Alerts</h3><p>An email when your lineup has a hole or a waiver claim is worth making.</p></div>
       </div>
     </div>
