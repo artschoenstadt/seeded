@@ -47,7 +47,7 @@
   .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 10px; } .stat { display: flex; gap: 14px; align-items: center; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--border-soft); background: linear-gradient(135deg, rgba(62,224,143,.08), transparent 60%), var(--panel); }
   .stat .n { font-weight: 700; font-size: 26px; line-height: 1; letter-spacing: -0.03em; color: var(--em); white-space: nowrap; } .stat p { margin: 0; color: var(--muted); font-size: 12.5px; line-height: 1.4; }
   .privacy ul { margin: 0; padding-left: 20px; color: var(--muted); max-width: 760px; } .privacy li { margin: 6px 0; } .privacy li b { color: var(--text); font-weight: 600; }
-  footer { border-top: 1px solid var(--border-soft); padding: 24px 0 36px; margin-top: 24px; color: var(--muted); font-size: 13px; } footer p { margin: 0 0 8px; } .follow a { display: inline-block; padding: 4px 6px; }
+  footer { border-top: 1px solid var(--border-soft); padding: 24px 0 36px; margin-top: 24px; color: var(--muted); font-size: 13px; } footer p { margin: 0 0 8px; } .follow a { display: inline-block; padding: 4px 6px; } .tip { display: inline-flex; align-items: center; gap: 7px; margin: 4px 0; padding: 8px 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--panel-2); color: var(--text); font-weight: 600; text-decoration: none; } .tip:hover { border-color: var(--accent); } .tip svg { width: 15px; height: 15px; color: var(--accent); }
   @media (max-width: 999px) {
     .sidebar { position: fixed; left: 0; top: 0; transform: translateX(-105%); visibility: hidden; transition: transform .25s ease, visibility .25s; box-shadow: 0 0 60px rgba(0,0,0,.6); background: var(--panel); }
     body.nav-open .sidebar { transform: none; visibility: visible; } body.nav-open .scrim { display: block; position: fixed; inset: 0; background: rgba(4,6,10,.6); z-index: 35; }
@@ -164,6 +164,7 @@ if (tools.some(t => t.id === location.hash.slice(1))) setTimeout(() => scrollTo(
 
 <footer>
   <div class="wrap">
+    <p><a class="tip" href="https://venmo.com/u/seededfantasy" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.800-8 11-8 11z"/></svg>Support Seeded</a></p>
     <p class="follow">Follow @SeededFantasy: <a href="https://www.instagram.com/seededfantasy/" rel="me noopener">Instagram</a> <a href="https://x.com/SeededFantasy" rel="me noopener">X</a> <a href="https://www.tiktok.com/@seededfantasy" rel="me noopener">TikTok</a></p>
     <p>Questions? Email <a href="mailto:support@seededfantasy.com">support@seededfantasy.com</a></p>
     <p><a href="record">Track record</a> &nbsp; <a href="tools">Tools</a> &nbsp; <a href="privacy">Privacy policy</a></p>
